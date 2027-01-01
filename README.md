@@ -1,5 +1,13 @@
 # ExitRadar — Employee Attrition Prediction & Retention Intelligence
 
+[![Vercel Live App](https://img.shields.io/badge/Vercel-Live%20App-000000?logo=vercel&logoColor=white)](https://exitradar-web.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Pipelines%20%7C%20CV-F7931E?logo=scikit-learn&logoColor=white)
+![LightGBM](https://img.shields.io/badge/LightGBM-300%20Trees-2FB3A3)
+![SHAP](https://img.shields.io/badge/SHAP-TreeSHAP-E36B44)
+![JavaScript](https://img.shields.io/badge/JavaScript-Browser%20ML-F7DF1E?logo=javascript&logoColor=black)
+![Intern ID](https://img.shields.io/badge/Intern%20ID-CIS1079-132036)
+
 **Author:** Aaradhya Wani | **Intern ID:** `CIS1079`  
 **Live Application:** [https://exitradar-web.vercel.app/](https://exitradar-web.vercel.app/)  
 **Repository:** [https://github.com/AaradhyaWani8/ExitRadar](https://github.com/AaradhyaWani8/ExitRadar)  
