@@ -3,7 +3,9 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DATA_DIR = PROJECT_ROOT / "data" / "processed"
-FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
+MODELS_DIR = PROJECT_ROOT / "models"
 WEB_DATA_DIR = PROJECT_ROOT / "web" / "data"
 
 RAW_DATA_FILENAME = "WA_Fn-UseC_-HR-Employee-Attrition.csv"
