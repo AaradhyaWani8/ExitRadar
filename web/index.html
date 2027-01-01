@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExitRadar — Employee Attrition Prediction &amp; Retention Intelligence</title>
+  <meta name="description" content="Serverless employee attrition prediction and retention intelligence running a 300-tree LightGBM model directly in the browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#hero" aria-label="ExitRadar home">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
+          <line x1="14" y1="14" x2="23" y2="8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="14" cy="14" r="2.2" fill="var(--accent)" />
+        </svg>
+        <span class="brand-name">ExitRadar</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#problem">Numbers</a>
+        <a href="#drivers">Drivers</a>
+        <a href="#model">Model</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#fairness">Fairness</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="pill-tag" title="Trained on synthetic IBM HR Analytics data (1,470 records)">Synthetic Data</span>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Toggle dark/light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#simulator">Try Predictor</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="app-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- 1. HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Retention Intelligence / Browser-Native ML</p>
+          <h1>Spot flight risk early, understand why, and act before resignation.</h1>
+          <p class="hero-lead">
+            Replacing a departing employee drains recruiting budget, onboarding time, and team momentum.
+            ExitRadar scores attrition risk live in your browser using a 300-tree LightGBM model with exact
+            feature attributions and cost-grounded HR actions.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#simulator">Open Live Risk Simulator</a>
+            <a class="btn btn-ghost" href="#simulator" id="hero-batch-jump">Batch CSV Triage</a>
+          </div>
+          <p class="hero-disclaimer">
+            Built on the synthetic IBM HR Analytics dataset (1,470 records, 16.1% attrition).
+            All inference runs locally in JavaScript with zero server calls.
+          </p>
+        </div>
+
+        <aside class="hero-brief surface-elevated reveal" aria-label="Headline model results">
+          <div class="brief-header">
+            <span class="mono-label">Held-Out Test Benchmark (n = 294)</span>
+            <span class="status-dot">Client-Side Active</span>
+          </div>
+          <div class="brief-metric-stack">
+            <div class="brief-stat">
+              <span class="mono-value accent-text" id="hero-sep-stat">5.9x</span>
+              <span class="brief-desc">Higher actual exit rate in High Risk (46.2%) vs. Low Risk (7.8%)</span>
+            </div>
+            <div class="brief-divider"></div>
+            <div class="brief-stat">
+              <span class="mono-value teal-text" id="hero-net-stat">+$22,500</span>
+              <span class="brief-desc">Estimated test net savings at t* = 0.33 (+$112.5k scaled to 1,470 staff; base assumptions)</span>
+            </div>
+            <div class="brief-divider"></div>
+            <div class="brief-stat">
+              <span class="mono-value" id="hero-parity-stat">6.9e-18</span>
+              <span class="brief-desc">Max probability delta between browser JS and Python LightGBM across 20 audit rows</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. THE PROBLEM IN NUMBERS -->
+    <section id="problem" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / The Problem in Numbers</p>
+          <h2>Attrition concentrates sharply where workload and pay strain overlap.</h2>
+        </div>
+
+        <div class="kpi-strip reveal">
+          <article class="kpi-cell">
+            <div class="kpi-top">
+              <span class="kpi-label">Workforce Sample</span>
+              <button type="button" class="tip" data-tip="Synthetic IBM HR Analytics dataset. Used to demonstrate an end-to-end HR modeling workflow without exposing real employee PII." aria-label="Explain workforce sample">?</button>
+            </div>
+            <p class="kpi-num mono-value" id="kpi-total" data-count="1470">1,470</p>
+            <p class="kpi-sub">Synthetic employee records audited</p>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-top">
+              <span class="kpi-label">Baseline Attrition</span>
+              <button type="button" class="tip" data-tip="Share of employees who left (237 of 1,470). Because 83.9% stayed, naive accuracy is misleading — a model predicting 'nobody leaves' gets 83.9% accuracy while catching zero exits." aria-label="Explain baseline attrition">?</button>
+            </div>
+            <p class="kpi-num mono-value" id="kpi-rate" data-count="16.1" data-suffix="%">16.1%</p>
+            <p class="kpi-sub">237 exits vs. 1,233 retained (5.2:1 ratio)</p>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-top">
+              <span class="kpi-label">Overtime Multiplier</span>
+              <button type="button" class="tip" data-tip="Employees working overtime leave at 30.5% compared to 10.4% for non-overtime staff — accounting for more than half of all departures." aria-label="Explain overtime multiplier">?</button>
+            </div>
+            <p class="kpi-num mono-value accent-text" id="kpi-ot-mult" data-count="2.9" data-suffix="x">2.9x</p>
+            <p class="kpi-sub">30.5% exit rate on OT vs. 10.4% without</p>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-top">
+              <span class="kpi-label">Median Pay Gap</span>
+              <button type="button" class="tip" data-tip="Median monthly income for leavers ($3,202) sits 38.5% below stayers ($5,204). Engineered peer-pay ratios isolate underpayment from seniority." aria-label="Explain median pay gap">?</button>
+            </div>
+            <p class="kpi-num mono-value" id="kpi-pay-gap" data-count="38.5" data-prefix="-" data-suffix="%">-38.5%</p>
+            <p class="kpi-sub">$3,202 leaver median vs. $5,204 stayer</p>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-top">
+              <span class="kpi-label">High-Risk Concentration</span>
+              <button type="button" class="tip" data-tip="On the held-out test set, the 13.3% of staff flagged at or above t* = 0.33 had a 46.2% actual exit rate." aria-label="Explain high-risk concentration">?</button>
+            </div>
+            <p class="kpi-num mono-value teal-text" id="kpi-high-rate" data-count="46.2" data-suffix="%">46.2%</p>
+            <p class="kpi-sub">Actual exit rate inside High-Risk tier</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT DRIVES PEOPLE TO LEAVE -->
+    <section id="drivers" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 / What Drives People to Leave</p>
+          <h2>Explore attrition slices across teams, schedules, and SHAP drivers.</h2>
+          <p class="section-sub">Filter the 1,470-employee cohort in real time. Charts recalculate instantly and hover states show exact counts.</p>
+        </div>
+
+        <div class="filter-bar surface reveal" role="region" aria-label="Exploratory chart filters">
+          <div class="filter-group">
+            <label for="filter-dept">Department</label>
+            <select id="filter-dept">
+              <option value="ALL">All Departments</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-role">Job Role</label>
+            <select id="filter-role">
+              <option value="ALL">All Job Roles</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-ot">Overtime</label>
+            <select id="filter-ot">
+              <option value="ALL">All Schedules</option>
+              <option value="1">Overtime: Yes</option>
+              <option value="0">Overtime: No</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="filter-reset">Reset</button>
+          </div>
+          <div class="cohort-readout mono-value" id="eda-cohort-summary" aria-live="polite">
+            Showing 1,470 employees | 16.1% attrition
+          </div>
+        </div>
+
+        <div class="charts-grid reveal">
+          <article class="panel surface">
+            <div class="panel-head">
+              <div>
+                <h3>Attrition Rate by Job Role</h3>
+                <p class="panel-caption">Dashed vertical line marks overall 16.1% baseline</p>
+              </div>
+            </div>
+            <div class="chart-host" id="chart-role-attrition" aria-label="Attrition rate by job role chart"></div>
+          </article>
+
+          <article class="panel surface">
+            <div class="panel-head panel-head-split">
+              <div>
+                <h3>Workload &amp; Sentiment Breakdown</h3>
+                <p class="panel-caption">Switch dimension to inspect non-linear spikes</p>
+              </div>
+              <div class="segmented" id="eda-dim-toggle" role="group" aria-label="Choose breakdown dimension">
+                <button type="button" class="seg-btn active" data-dim="overtime">Overtime</button>
+                <button type="button" class="seg-btn" data-dim="satisfaction">Satisfaction</button>
+                <button type="button" class="seg-btn" data-dim="wlb">Work-Life</button>
+              </div>
+            </div>
+            <div class="chart-host" id="chart-secondary-eda" aria-label="Workload and sentiment breakdown chart"></div>
+          </article>
+        </div>
+
+        <article class="panel surface reveal mt-24">
+          <div class="panel-head">
+            <div>
+              <h3>Global TreeSHAP Importance (Top 12 Grouped Drivers)</h3>
+              <p class="panel-caption">
+                Exact log-odds impact on held-out test set (n = 294). One-hot category dummies are summed back to parent features.
+                <button type="button" class="tip" data-tip="SHAP (SHapley Additive exPlanations) measures how much each feature pushes an employee's predicted risk up or down relative to the workforce baseline." aria-label="Explain SHAP">?</button>
+              </p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="swatch swatch-coral"></i>Higher value raises risk</span>
+              <span><i class="swatch swatch-teal"></i>Higher value lowers risk</span>
+              <span><i class="swatch swatch-slate"></i>Category-dependent</span>
+            </div>
+          </div>
+          <div class="chart-host" id="chart-global-shap" aria-label="Global SHAP feature importance chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. MEET THE MODEL -->
+    <section id="model" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 / Meet the Model</p>
+          <h2>Five leakage-free pipelines benchmarked on PR-AUC and business cost.</h2>
+          <p class="section-sub">
+            Model selection and threshold tuning happened strictly on 5-fold out-of-fold cross-validation.
+            The held-out test set (n = 294, 47 leavers) was evaluated once with locked thresholds.
+          </p>
+        </div>
+
+        <div class="explainer-pair reveal">
+          <div class="mini-callout surface">
+            <h4>Why Recall and Precision beat Accuracy here</h4>
+            <p>
+              <strong>Recall</strong> asks: of everyone who actually left, how many did we catch?
+              <strong>Precision</strong> asks: of everyone we flagged for HR outreach, how many were real flight risks?
+              Because missing a leaver ($15,000 replacement) costs far more than a retention check-in ($1,500),
+              we optimize <strong>PR-AUC</strong> and set a cost-aware cutoff rather than defaulting to 50%.
+            </p>
+          </div>
+          <div class="mini-callout surface">
+            <h4>Honest note on CV-to-Test variance</h4>
+            <p>
+              <strong>LightGBM</strong> won selection on OOF CV (PR-AUC 0.641, tightest fold variance &plusmn;0.034, best calibration Brier 0.092).
+              On the small 47-leaver test set, <strong>LogReg (SMOTENC)</strong> scored higher (PR-AUC 0.564 vs. 0.495).
+              We do not retroactively swap models after seeing test scores — that would leak test information.
+            </p>
+          </div>
+        </div>
+
+        <article class="panel surface reveal mt-24">
+          <div class="panel-head panel-head-split">
+            <div>
+              <h3>Model Benchmark Comparison</h3>
+              <p class="panel-caption">Toggle between Out-of-Fold CV (used for selection) and Held-Out Test</p>
+            </div>
+            <div class="segmented" id="model-split-toggle" role="group" aria-label="Choose evaluation split">
+              <button type="button" class="seg-btn active" data-split="oof">Out-of-Fold CV (n = 1,176)</button>
+              <button type="button" class="seg-btn" data-split="test">Held-Out Test (n = 294)</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">t*</th>
+                  <th class="num">Recall</th>
+                  <th class="num">Precision</th>
+                  <th class="num">F1</th>
+                  <th class="num">PR-AUC</th>
+                  <th class="num">ROC-AUC</th>
+                  <th class="num">Brier <button type="button" class="tip" data-tip="Brier score measures probability calibration (lower is better). Unweighted LightGBM stays calibrated near 0.09-0.11, whereas resampled/weighted LogReg shifts probabilities upward." aria-label="Explain Brier score">?</button></th>
+                  <th class="num">Flagged</th>
+                  <th class="num">Net Value</th>
+                </tr>
+              </thead>
+              <tbody id="model-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="model-bottom-grid reveal mt-24">
+          <article class="panel surface">
+            <div class="panel-head panel-head-split">
+              <div>
+                <h3>LightGBM Discrimination Curve</h3>
+                <p class="panel-caption">Held-out test performance vs. no-skill baseline</p>
+              </div>
+              <div class="segmented" id="curve-type-toggle" role="group" aria-label="Choose curve type">
+                <button type="button" class="seg-btn active" data-curve="pr">PR Curve</button>
+                <button type="button" class="seg-btn" data-curve="roc">ROC Curve</button>
+              </div>
+            </div>
+            <div class="chart-host" id="chart-model-curves" aria-label="Model precision-recall and ROC curve"></div>
+          </article>
+
+          <article class="panel surface">
+            <div class="panel-head">
+              <div>
+                <h3>Threshold Shift on Held-Out Test (n = 294)</h3>
+                <p class="panel-caption">Default 0.50 cutoff misses 34 of 47 leavers; t* = 0.33 lifts recall +10.6 pp</p>
+              </div>
+            </div>
+            <div class="cm-compare">
+              <div class="cm-block" id="cm-default"></div>
+              <div class="cm-block cm-highlight" id="cm-optimal"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CENTERPIECE: LIVE RISK SIMULATOR + BATCH TRIAGE -->
+    <section id="simulator" class="section section-centerpiece">
+      <div class="container">
+        <div class="section-head head-with-tabs reveal">
+          <div>
+            <p class="eyebrow">04 / Live Risk Engine</p>
+            <h2>Real-Time Attrition Simulator &amp; Workforce Triage</h2>
+            <p class="section-sub">
+              Every slider runs the full 300-tree LightGBM pipeline locally in under 1 millisecond.
+              Inspect individual drivers, test retention levers, or score an entire CSV roster client-side.
+            </p>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Simulator mode">
+            <button type="button" class="mode-tab active" role="tab" id="mode-tab-single" aria-selected="true" aria-controls="panel-single">
+              Single Employee Simulator
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="mode-tab-batch" aria-selected="false" aria-controls="panel-batch">
+              Batch CSV Triage
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Single Employee Simulator -->
+        <div id="panel-single" role="tabpanel" aria-labelledby="mode-tab-single">
+          <div class="preset-bar reveal">
+            <span class="mono-label">Load Held-Out Test Case:</span>
+            <div class="preset-chips" id="sim-presets"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="sim-reset">Workforce Median</button>
+          </div>
+
+          <div class="simulator-layout reveal">
+            <!-- Left: Interactive Controls -->
+            <form class="sim-controls surface" id="sim-form" onsubmit="return false;">
+              <div class="control-section">
+                <h3 class="control-title">Role &amp; Compensation</h3>
+                <div class="field-grid two-col">
+                  <div class="field">
+                    <label for="in-Department">Department</label>
+                    <select id="in-Department" data-field="Department"></select>
+                  </div>
+                  <div class="field">
+                    <label for="in-JobRole">Job Role</label>
+                    <select id="in-JobRole" data-field="JobRole"></select>
+                  </div>
+                </div>
+
+                <div class="field range-field">
+                  <div class="range-head">
+                    <label for="in-MonthlyIncome">Monthly Income</label>
+                    <output class="mono-value" for="in-MonthlyIncome" id="out-MonthlyIncome">$4,900</output>
+                  </div>
+                  <input type="range" id="in-MonthlyIncome" data-field="MonthlyIncome" min="1000" max="20000" step="100" />
+                  <div class="range-hint" id="peer-pay-hint">Peer pay ratio: 1.00x role median</div>
+                </div>
+
+                <div class="field-grid two-col">
+                  <div class="field">
+                    <label for="in-StockOptionLevel">Stock Option Level</label>
+                    <select id="in-StockOptionLevel" data-field="StockOptionLevel">
+                      <option value="0">0 — None</option>
+                      <option value="1">1 — Standard</option>
+                      <option value="2">2 — Elevated</option>
+                      <option value="3">3 — Senior</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="in-BusinessTravel">Business Travel</label>
+                    <select id="in-BusinessTravel" data-field="BusinessTravel">
+                      <option value="Non-Travel">Non-Travel</option>
+                      <option value="Travel_Rarely">Travel Rarely</option>
+                      <option value="Travel_Frequently">Travel Frequently</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-title">Workload &amp; Career Trajectory</h3>
+                <div class="field-grid two-col">
+                  <div class="field">
+                    <label for="in-OverTime">Works Overtime</label>
+                    <select id="in-OverTime" data-field="OverTime">
+                      <option value="No">No</option>
+                      <option value="Yes">Yes</option>
+                    </select>
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-DistanceFromHome">Commute (mi)</label>
+                      <output class="mono-value" for="in-DistanceFromHome" id="out-DistanceFromHome">7</output>
+                    </div>
+                    <input type="range" id="in-DistanceFromHome" data-field="DistanceFromHome" min="1" max="29" step="1" />
+                  </div>
+                </div>
+
+                <div class="field-grid two-col">
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-Age">Age</label>
+                      <output class="mono-value" for="in-Age" id="out-Age">36</output>
+                    </div>
+                    <input type="range" id="in-Age" data-field="Age" min="18" max="60" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-YearsAtCompany">Years at Company</label>
+                      <output class="mono-value" for="in-YearsAtCompany" id="out-YearsAtCompany">5</output>
+                    </div>
+                    <input type="range" id="in-YearsAtCompany" data-field="YearsAtCompany" min="0" max="40" step="1" />
+                  </div>
+                </div>
+
+                <div class="field-grid two-col">
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-TotalWorkingYears">Total Career Years</label>
+                      <output class="mono-value" for="in-TotalWorkingYears" id="out-TotalWorkingYears">10</output>
+                    </div>
+                    <input type="range" id="in-TotalWorkingYears" data-field="TotalWorkingYears" min="0" max="40" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-NumCompaniesWorked">Prior Employers</label>
+                      <output class="mono-value" for="in-NumCompaniesWorked" id="out-NumCompaniesWorked">2</output>
+                    </div>
+                    <input type="range" id="in-NumCompaniesWorked" data-field="NumCompaniesWorked" min="0" max="9" step="1" />
+                  </div>
+                </div>
+
+                <div class="field-grid two-col">
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-YearsWithCurrManager">Years w/ Manager</label>
+                      <output class="mono-value" for="in-YearsWithCurrManager" id="out-YearsWithCurrManager">3</output>
+                    </div>
+                    <input type="range" id="in-YearsWithCurrManager" data-field="YearsWithCurrManager" min="0" max="17" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-YearsSinceLastPromotion">Years Since Promo</label>
+                      <output class="mono-value" for="in-YearsSinceLastPromotion" id="out-YearsSinceLastPromotion">1</output>
+                    </div>
+                    <input type="range" id="in-YearsSinceLastPromotion" data-field="YearsSinceLastPromotion" min="0" max="15" step="1" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3 class="control-title">Sentiment Survey (1 Low to 4 High)</h3>
+                <div class="field-grid two-col">
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-JobSatisfaction">Job Satisfaction</label>
+                      <output class="mono-value" for="in-JobSatisfaction" id="out-JobSatisfaction">3</output>
+                    </div>
+                    <input type="range" id="in-JobSatisfaction" data-field="JobSatisfaction" min="1" max="4" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-WorkLifeBalance">Work-Life Balance</label>
+                      <output class="mono-value" for="in-WorkLifeBalance" id="out-WorkLifeBalance">3</output>
+                    </div>
+                    <input type="range" id="in-WorkLifeBalance" data-field="WorkLifeBalance" min="1" max="4" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-EnvironmentSatisfaction">Environment Sat.</label>
+                      <output class="mono-value" for="in-EnvironmentSatisfaction" id="out-EnvironmentSatisfaction">3</output>
+                    </div>
+                    <input type="range" id="in-EnvironmentSatisfaction" data-field="EnvironmentSatisfaction" min="1" max="4" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-RelationshipSatisfaction">Relationship Sat.</label>
+                      <output class="mono-value" for="in-RelationshipSatisfaction" id="out-RelationshipSatisfaction">3</output>
+                    </div>
+                    <input type="range" id="in-RelationshipSatisfaction" data-field="RelationshipSatisfaction" min="1" max="4" step="1" />
+                  </div>
+                </div>
+              </div>
+
+              <details class="advanced-drawer">
+                <summary>Additional Profile Attributes (10 secondary inputs)</summary>
+                <div class="field-grid two-col mt-16">
+                  <div class="field">
+                    <label for="in-MaritalStatus">Marital Status</label>
+                    <select id="in-MaritalStatus" data-field="MaritalStatus">
+                      <option value="Married">Married</option>
+                      <option value="Single">Single</option>
+                      <option value="Divorced">Divorced</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="in-Gender">Gender</label>
+                    <select id="in-Gender" data-field="Gender">
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="in-EducationField">Education Field</label>
+                    <select id="in-EducationField" data-field="EducationField"></select>
+                  </div>
+                  <div class="field">
+                    <label for="in-JobInvolvement">Job Involvement (1-4)</label>
+                    <select id="in-JobInvolvement" data-field="JobInvolvement">
+                      <option value="1">1 — Low</option>
+                      <option value="2">2 — Medium</option>
+                      <option value="3">3 — High</option>
+                      <option value="4">4 — Very High</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="in-JobLevel">Job Level (1-5)</label>
+                    <select id="in-JobLevel" data-field="JobLevel">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="in-Education">Education (1-5)</label>
+                    <select id="in-Education" data-field="Education">
+                      <option value="1">1 — Below College</option>
+                      <option value="2">2 — College</option>
+                      <option value="3">3 — Bachelor</option>
+                      <option value="4">4 — Master</option>
+                      <option value="5">5 — Doctor</option>
+                    </select>
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-YearsInCurrentRole">Years in Role</label>
+                      <output class="mono-value" for="in-YearsInCurrentRole" id="out-YearsInCurrentRole">3</output>
+                    </div>
+                    <input type="range" id="in-YearsInCurrentRole" data-field="YearsInCurrentRole" min="0" max="18" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-PercentSalaryHike">Salary Hike (%)</label>
+                      <output class="mono-value" for="in-PercentSalaryHike" id="out-PercentSalaryHike">14</output>
+                    </div>
+                    <input type="range" id="in-PercentSalaryHike" data-field="PercentSalaryHike" min="11" max="25" step="1" />
+                  </div>
+                  <div class="field range-field compact">
+                    <div class="range-head">
+                      <label for="in-TrainingTimesLastYear">Trainings / Yr</label>
+                      <output class="mono-value" for="in-TrainingTimesLastYear" id="out-TrainingTimesLastYear">3</output>
+                    </div>
+                    <input type="range" id="in-TrainingTimesLastYear" data-field="TrainingTimesLastYear" min="0" max="6" step="1" />
+                  </div>
+                  <div class="field">
+                    <label for="in-PerformanceRating">Performance Rating</label>
+                    <select id="in-PerformanceRating" data-field="PerformanceRating">
+                      <option value="3">3 — Excellent</option>
+                      <option value="4">4 — Outstanding</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
+            </form>
+
+            <!-- Right: Live Radar Gauge, Why Panel, What-If Levers -->
+            <div class="sim-output-col">
+              <div class="gauge-panel surface-elevated" aria-live="polite">
+                <div class="gauge-head">
+                  <span class="mono-label">Predicted Exit Probability</span>
+                  <span class="tier-badge" id="gauge-tier-badge">Low Risk</span>
+                </div>
+
+                <div class="radar-gauge-wrap">
+                  <svg class="radar-gauge" viewBox="0 0 280 175" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0" />
+                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22" />
+                      </linearGradient>
+                      <clipPath id="semiClip">
+                        <rect x="0" y="0" width="280" height="156" />
+                      </clipPath>
+                    </defs>
+
+                    <!-- Subtle radar range rings & sweep motif -->
+                    <g clip-path="url(#semiClip)">
+                      <circle cx="140" cy="150" r="108" fill="none" stroke="var(--border-strong)" stroke-dasharray="3 5" stroke-width="1" />
+                      <circle cx="140" cy="150" r="78" fill="none" stroke="var(--border)" stroke-dasharray="2 5" stroke-width="1" />
+                      <circle cx="140" cy="150" r="48" fill="none" stroke="var(--border)" stroke-width="1" />
+                      <line x1="140" y1="42" x2="140" y2="150" stroke="var(--border)" stroke-width="1" />
+                      <line x1="32" y1="150" x2="248" y2="150" stroke="var(--border)" stroke-width="1" />
+                      <g class="radar-sweep" id="radar-sweep">
+                        <path d="M140,150 L140,42 A108,108 0 0,1 196,58 Z" fill="url(#radarSweepGrad)" />
+                      </g>
+                    </g>
+
+                    <!-- Gauge Track -->
+                    <path d="M 32 150 A 108 108 0 0 1 248 150" fill="none" stroke="var(--surface-3)" stroke-width="14" stroke-linecap="round" />
+                    <!-- Active Value Arc -->
+                    <path id="gauge-arc" d="M 32 150 A 108 108 0 0 1 248 150" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" />
+                    <!-- Business-Cost Threshold Tick (t* = 0.33) -->
+                    <g id="gauge-threshold-tick">
+                      <line x1="85" y1="57" x2="94" y2="71" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" />
+                      <text x="74" y="49" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">t* 33%</text>
+                    </g>
+                  </svg>
+
+                  <div class="gauge-readout">
+                    <span class="gauge-number mono-value" id="gauge-prob">0.0%</span>
+                    <span class="gauge-sub" id="gauge-flag-status">Below action threshold</span>
+                  </div>
+                </div>
+
+                <div class="gauge-meta mono-value" id="gauge-meta-line">
+                  Engineered: Peer Pay 1.00x | SatIdx 3.00 | Yrs/Co 3.3
+                </div>
+              </div>
+
+              <!-- Why This Score -->
+              <div class="panel surface">
+                <div class="panel-head">
+                  <div>
+                    <h3>Why This Score</h3>
+                    <p class="panel-caption">Top exact tree-path log-odds pushes relative to baseline</p>
+                  </div>
+                </div>
+                <div class="why-bars" id="why-bars"></div>
+              </div>
+
+              <!-- What If We... -->
+              <div class="panel surface">
+                <div class="panel-head">
+                  <div>
+                    <h3>What If HR Intervenes?</h3>
+                    <p class="panel-caption">Toggle one or more retention actions to simulate risk reduction live</p>
+                  </div>
+                </div>
+                <div class="whatif-grid" id="whatif-grid">
+                  <button type="button" class="whatif-btn" data-action="no_overtime" aria-pressed="false">
+                    <span class="whatif-title">Eliminate Overtime</span>
+                    <span class="whatif-sub">Set OverTime to No</span>
+                  </button>
+                  <button type="button" class="whatif-btn" data-action="raise_15" aria-pressed="false">
+                    <span class="whatif-title">+15% Pay Alignment</span>
+                    <span class="whatif-sub">Recalculates peer ratio</span>
+                  </button>
+                  <button type="button" class="whatif-btn" data-action="stock_1" aria-pressed="false">
+                    <span class="whatif-title">Grant Equity (Level 1)</span>
+                    <span class="whatif-sub">Minimum StockOptionLevel 1</span>
+                  </button>
+                  <button type="button" class="whatif-btn" data-action="boost_sat" aria-pressed="false">
+                    <span class="whatif-title">Sentiment Lift (+1)</span>
+                    <span class="whatif-sub">Job Sat &amp; Work-Life +1</span>
+                  </button>
+                </div>
+                <div class="whatif-result" id="whatif-summary" aria-live="polite">
+                  Toggle any action above to compare current vs. post-intervention risk.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Batch CSV Workforce Triage -->
+        <div id="panel-batch" role="tabpanel" aria-labelledby="mode-tab-batch" hidden>
+          <div class="batch-shell surface">
+            <div class="batch-toolbar">
+              <div class="dropzone" id="batch-dropzone" tabindex="0" role="button" aria-label="Upload HR CSV file for local browser scoring">
+                <input type="file" id="batch-file-input" accept=".csv,text/csv" hidden />
+                <div>
+                  <strong>Drop an HR CSV here or click to upload</strong>
+                  <p>100% private — parsed and scored in your browser. Accepts standard IBM HR columns.</p>
+                </div>
+              </div>
+              <div class="batch-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="batch-load-sample">Load 20 Held-Out Audit Rows</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="batch-export-csv" disabled>Export Scored CSV</button>
+              </div>
+            </div>
+
+            <div class="batch-kpis">
+              <div class="batch-kpi">
+                <span class="mono-label">Scored Staff</span>
+                <strong class="mono-value" id="batch-kpi-total">0</strong>
+              </div>
+              <div class="batch-kpi">
+                <span class="mono-label">High Risk (&ge; 33%)</span>
+                <strong class="mono-value accent-text" id="batch-kpi-high">0</strong>
+              </div>
+              <div class="batch-kpi">
+                <span class="mono-label">Medium (18%-33%)</span>
+                <strong class="mono-value amber-text" id="batch-kpi-med">0</strong>
+              </div>
+              <div class="batch-kpi">
+                <span class="mono-label">Mean Exit Risk</span>
+                <strong class="mono-value teal-text" id="batch-kpi-avg">0.0%</strong>
+              </div>
+            </div>
+
+            <div class="batch-filter-row">
+              <span class="panel-caption">Click any row to open that employee inside the Live Risk Simulator.</span>
+              <select id="batch-tier-filter" aria-label="Filter scored employees by risk tier">
+                <option value="ALL">All Tiers</option>
+                <option value="High">High Risk Only</option>
+                <option value="Medium">Medium Risk Only</option>
+                <option value="Low">Low Risk Only</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table interactive-rows">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Role</th>
+                    <th>OT</th>
+                    <th class="num">Income</th>
+                    <th class="num">Tenure</th>
+                    <th class="num">Exit Risk</th>
+                    <th>Tier</th>
+                    <th>Primary Risk Driver</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-table-body">
+                  <tr>
+                    <td colspan="8" class="empty-row">Click "Load 20 Held-Out Audit Rows" or drop a CSV file to run batch triage.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHAT HR SHOULD DO: PLAYBOOK & ROI -->
+    <section id="playbook" class="section">
+      <div class="container">
+        <div class="section-head head-with-tabs reveal">
+          <div>
+            <p class="eyebrow">05 / What HR Should Do</p>
+            <h2>Tiered Retention Playbook &amp; Financial Impact</h2>
+            <p class="section-sub">Match intervention spend to risk tier and primary driver so retention budgets stay ROI-positive.</p>
+          </div>
+          <div class="segmented" id="playbook-filter" role="group" aria-label="Filter playbook by risk tier">
+            <button type="button" class="seg-btn active" data-tier="all">All Tiers</button>
+            <button type="button" class="seg-btn" data-tier="High">High</button>
+            <button type="button" class="seg-btn" data-tier="Medium">Medium</button>
+            <button type="button" class="seg-btn" data-tier="Low">Low</button>
+          </div>
+        </div>
+
+        <div class="playbook-grid reveal" id="playbook-list"></div>
+
+        <article class="panel surface-elevated reveal mt-32">
+          <div class="panel-head panel-head-split">
+            <div>
+              <h3>Transparent Business Savings Calculator</h3>
+              <p class="panel-caption">
+                Formula: (Replacement Cost &times; 18 Caught Leavers &times; Retention Success Rate) &minus; (Action Cost &times; 39 Flagged Staff)
+              </p>
+            </div>
+            <div class="segmented" id="roi-presets" role="group" aria-label="Select business assumption scenario">
+              <button type="button" class="seg-btn" data-scenario="0">Conservative</button>
+              <button type="button" class="seg-btn active" data-scenario="1">Base (Phase 3)</button>
+              <button type="button" class="seg-btn" data-scenario="2">Optimistic</button>
+            </div>
+          </div>
+
+          <div class="roi-layout">
+            <div class="roi-sliders">
+              <div class="field range-field compact">
+                <div class="range-head">
+                  <label for="roi-replace">Assumed Replacement Cost</label>
+                  <output class="mono-value" id="roi-replace-val">$15,000</output>
+                </div>
+                <input type="range" id="roi-replace" min="8000" max="35000" step="1000" value="15000" />
+              </div>
+              <div class="field range-field compact">
+                <div class="range-head">
+                  <label for="roi-action">Assumed Action Cost per Flagged Employee</label>
+                  <output class="mono-value" id="roi-action-val">$1,500</output>
+                </div>
+                <input type="range" id="roi-action" min="500" max="4000" step="250" value="1500" />
+              </div>
+              <div class="field range-field compact">
+                <div class="range-head">
+                  <label for="roi-success">Assumed Retention Success Rate</label>
+                  <output class="mono-value" id="roi-success-val">30%</output>
+                </div>
+                <input type="range" id="roi-success" min="10" max="60" step="5" value="30" />
+              </div>
+            </div>
+
+            <div class="roi-readout-grid" aria-live="polite">
+              <div class="roi-card">
+                <span class="mono-label">Test Gross Avoided</span>
+                <strong class="mono-value" id="roi-gross">$81,000</strong>
+              </div>
+              <div class="roi-card">
+                <span class="mono-label">Test Action Spend</span>
+                <strong class="mono-value" id="roi-spend">$58,500</strong>
+              </div>
+              <div class="roi-card roi-card-accent">
+                <span class="mono-label">Test Net Savings (n = 294)</span>
+                <strong class="mono-value" id="roi-net">+$22,500</strong>
+                <span class="roi-badge mono-value" id="roi-pct">+38.5% ROI</span>
+              </div>
+              <div class="roi-card">
+                <span class="mono-label">Illustrative 1,470-Staff Scale (5x)</span>
+                <strong class="mono-value" id="roi-full-org">+$112,500</strong>
+                <span class="panel-caption">Assumption-based scaling</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. FAIRNESS & LIMITS -->
+    <section id="fairness" class="section section-alt">
+      <div class="container">
+        <div class="section-head head-with-tabs reveal">
+          <div>
+            <p class="eyebrow">06 / Fairness &amp; Limits</p>
+            <h2>Honest Subgroup Audit &amp; Ethical Guardrails</h2>
+            <p class="section-sub">Comparing flag rates directly against actual attrition and mean predicted risk reveals where the model calibrates well and where it needs oversight.</p>
+          </div>
+          <div class="segmented" id="fairness-dim-toggle" role="group" aria-label="Choose demographic subgroup">
+            <button type="button" class="seg-btn active" data-group="Gender">Gender</button>
+            <button type="button" class="seg-btn" data-group="AgeGroup">Age Group</button>
+          </div>
+        </div>
+
+        <div class="fairness-layout reveal">
+          <article class="panel surface">
+            <div class="panel-head">
+              <div>
+                <h3>Actual vs. Predicted vs. Flagged Rate</h3>
+                <p class="panel-caption">Held-out test split (n = 294) at locked threshold t* = 0.33</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="swatch swatch-slate"></i>Actual %</span>
+                <span><i class="swatch swatch-teal"></i>Mean Pred %</span>
+                <span><i class="swatch swatch-coral"></i>Flagged %</span>
+              </div>
+            </div>
+            <div class="chart-host" id="chart-fairness" aria-label="Subgroup fairness comparison chart"></div>
+            <div class="summary-chips" id="fairness-summary-chips"></div>
+          </article>
+
+          <div class="fairness-side">
+            <article class="panel surface">
+              <h3>Subgroup Metrics Table</h3>
+              <div class="table-wrap mt-12">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th class="num">n (Pos)</th>
+                      <th class="num">Actual</th>
+                      <th class="num">Pred</th>
+                      <th class="num">Flagged</th>
+                      <th class="num">Recall</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fairness-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <blockquote class="ethics-box" id="ethics-quote">
+              ExitRadar is built on synthetic IBM HR data and is designed strictly as a decision-support tool to guide proactive retention check-ins, workload relief, and compensation reviews. Risk scores must never be used to penalize, demote, withhold opportunities from, or dismiss any employee.
+            </blockquote>
+
+            <div class="limits-list surface">
+              <h4>Known Limitations</h4>
+              <ul>
+                <li><strong>Synthetic data artifacts:</strong> The IBM dataset is synthetic (for example, test row #231 lists a 24-year-old Manufacturing Director). Retrain and recalibrate on real HRIS data before operational use.</li>
+                <li><strong>Age 50+ under-flagging:</strong> Older workers (n = 34, 8 leavers) show 23.5% actual attrition but 10.1% mean predicted risk, likely reflecting late-career/retirement exits not captured by linear age decay.</li>
+                <li><strong>Gender calibration drift:</strong> Female staff are flagged slightly above actual rate (17.2% vs. 13.8%), while Male staff are under-flagged (10.7% vs. 17.4%). Production systems should drop protected attributes and audit calibration per release.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. UNDER THE HOOD -->
+    <section id="under-the-hood" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">07 / Under the Hood</p>
+          <h2>Architecture, Reproducibility &amp; Artifacts</h2>
+        </div>
+
+        <div class="hood-grid reveal">
+          <article class="panel surface">
+            <h3>Serverless Inference Pipeline</h3>
+            <p class="panel-caption mt-8">
+              Python fits the entire pipeline (FeatureEngineer, StandardScaler, OneHotEncoder, 300-tree LightGBM) strictly on training folds.
+              Exporting flat tree arrays and preprocessing parameters to JSON lets the browser compute exact log-odds and tree-path attributions with zero backend infrastructure.
+            </p>
+            <div class="stack-tags mt-16">
+              <span>Python 3.11</span>
+              <span>scikit-learn</span>
+              <span>LightGBM</span>
+              <span>imbalanced-learn</span>
+              <span>TreeSHAP</span>
+              <span>Vanilla ES Modules</span>
+              <span>Custom Interactive SVG</span>
+              <span>Vercel Static CDN</span>
+            </div>
+          </article>
+
+          <article class="panel surface">
+            <h3>Repository &amp; Exports</h3>
+            <p class="panel-caption mt-8">
+              Modular phase-wise Python modules (<code>src/phase1_audit_eda.py</code> through <code>src/phase5_export_web_data.py</code>),
+              automated 20-row Node.js parity verification, and pinned dependencies.
+            </p>
+            <div class="link-stack mt-16">
+              <a class="resource-link" href="https://github.com/AaradhyaWani8/ExitRadar" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Repository</span>
+                <span class="mono-value">AaradhyaWani8/ExitRadar</span>
+              </a>
+              <a class="resource-link" href="https://github.com/AaradhyaWani8/ExitRadar/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+                <span>Project README &amp; Methodology</span>
+                <span class="mono-value">README.md</span>
+              </a>
+              <a class="resource-link" href="./data/model_export.json" download="exitradar_model_export.json">
+                <span>Download Exported LightGBM JSON</span>
+                <span class="mono-value">218.8 KB</span>
+              </a>
+              <a class="resource-link" href="./data/parity_samples.json" download="exitradar_parity_samples.json">
+                <span>Download 20-Row Parity Audit Set</span>
+                <span class="mono-value">14.1 KB</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-name">ExitRadar</strong>
+        <p class="footer-note">Built by Aaradhya Wani &mdash; Employee Attrition Prediction &amp; Retention Intelligence (Synthetic IBM HR Dataset).</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AaradhyaWani8/ExitRadar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#hero">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared floating tooltip for interactive SVG charts -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
