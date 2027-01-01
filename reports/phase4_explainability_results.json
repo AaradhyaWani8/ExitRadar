@@ -1,0 +1,431 @@
+{
+  "model": "LightGBM",
+  "threshold": 0.33,
+  "low_risk_max": 0.18,
+  "shap_base_value_log_odds": -2.259546,
+  "shap_max_additivity_diff": 1.4432899320127035e-15,
+  "global_shap_top15": [
+    {
+      "feature": "OverTimeDisengagement",
+      "mean_abs_shap": 0.4173,
+      "direction": "Higher value increases risk"
+    },
+    {
+      "feature": "YearsPerCompany",
+      "mean_abs_shap": 0.3674,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "StockOptionLevel",
+      "mean_abs_shap": 0.2856,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "IncomeVsRoleMedian",
+      "mean_abs_shap": 0.2265,
+      "direction": "Higher value increases risk"
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.213,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "MonthlyIncome",
+      "mean_abs_shap": 0.1842,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "DistanceFromHome",
+      "mean_abs_shap": 0.1773,
+      "direction": "Higher value increases risk"
+    },
+    {
+      "feature": "BusinessTravel",
+      "mean_abs_shap": 0.172,
+      "direction": "Category-dependent"
+    },
+    {
+      "feature": "SatisfactionIndex",
+      "mean_abs_shap": 0.1704,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "Department",
+      "mean_abs_shap": 0.165,
+      "direction": "Category-dependent"
+    },
+    {
+      "feature": "JobRole",
+      "mean_abs_shap": 0.1644,
+      "direction": "Category-dependent"
+    },
+    {
+      "feature": "YearsWithCurrManager",
+      "mean_abs_shap": 0.1271,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "RoleTenureRatio",
+      "mean_abs_shap": 0.1148,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "JobInvolvement",
+      "mean_abs_shap": 0.0997,
+      "direction": "Higher value lowers risk"
+    },
+    {
+      "feature": "PromotionGapRatio",
+      "mean_abs_shap": 0.0898,
+      "direction": "Higher value increases risk"
+    }
+  ],
+  "individual_profiles": [
+    {
+      "case_label": "High Risk Case",
+      "test_row_index": 92,
+      "actual_attrition": "Yes",
+      "predicted_prob": 0.9189,
+      "risk_tier": "High",
+      "snapshot": {
+        "JobRole": "Sales Representative",
+        "Age": 25,
+        "OverTime": "Yes",
+        "MonthlyIncome": 1118,
+        "YearsAtCompany": 1,
+        "SatisfactionIndex": 3.5
+      },
+      "top_factors": [
+        {
+          "feature": "YearsPerCompany",
+          "value": "0.50",
+          "shap_log_odds": 1.0222
+        },
+        {
+          "feature": "MonthlyIncome",
+          "value": "1118",
+          "shap_log_odds": 0.5459
+        },
+        {
+          "feature": "JobInvolvement",
+          "value": "1",
+          "shap_log_odds": 0.501
+        },
+        {
+          "feature": "Age",
+          "value": "25",
+          "shap_log_odds": 0.4955
+        },
+        {
+          "feature": "BusinessTravel",
+          "value": "Travel_Frequently",
+          "shap_log_odds": 0.408
+        },
+        {
+          "feature": "StockOptionLevel",
+          "value": "0",
+          "shap_log_odds": 0.3428
+        }
+      ]
+    },
+    {
+      "case_label": "Medium Risk Case",
+      "test_row_index": 18,
+      "actual_attrition": "No",
+      "predicted_prob": 0.2556,
+      "risk_tier": "Medium",
+      "snapshot": {
+        "JobRole": "Manufacturing Director",
+        "Age": 30,
+        "OverTime": "Yes",
+        "MonthlyIncome": 6877,
+        "YearsAtCompany": 0,
+        "SatisfactionIndex": 2.75
+      },
+      "top_factors": [
+        {
+          "feature": "OverTimeDisengagement",
+          "value": "1.25",
+          "shap_log_odds": 1.0155
+        },
+        {
+          "feature": "StockOptionLevel",
+          "value": "0",
+          "shap_log_odds": 0.4152
+        },
+        {
+          "feature": "Age",
+          "value": "30",
+          "shap_log_odds": 0.3439
+        },
+        {
+          "feature": "YearsWithCurrManager",
+          "value": "0",
+          "shap_log_odds": 0.2899
+        },
+        {
+          "feature": "MonthlyIncome",
+          "value": "6877",
+          "shap_log_odds": -0.246
+        },
+        {
+          "feature": "DistanceFromHome",
+          "value": "2",
+          "shap_log_odds": -0.2008
+        }
+      ]
+    },
+    {
+      "case_label": "Low Risk Case",
+      "test_row_index": 231,
+      "actual_attrition": "No",
+      "predicted_prob": 0.0277,
+      "risk_tier": "Low",
+      "snapshot": {
+        "JobRole": "Manufacturing Director",
+        "Age": 24,
+        "OverTime": "No",
+        "MonthlyIncome": 4377,
+        "YearsAtCompany": 4,
+        "SatisfactionIndex": 3.0
+      },
+      "top_factors": [
+        {
+          "feature": "OverTimeDisengagement",
+          "value": "0.00",
+          "shap_log_odds": -0.3497
+        },
+        {
+          "feature": "StockOptionLevel",
+          "value": "2",
+          "shap_log_odds": -0.2853
+        },
+        {
+          "feature": "Age",
+          "value": "24",
+          "shap_log_odds": 0.2627
+        },
+        {
+          "feature": "DistanceFromHome",
+          "value": "17",
+          "shap_log_odds": 0.2403
+        },
+        {
+          "feature": "IncomeVsRoleMedian",
+          "value": "0.68",
+          "shap_log_odds": -0.2401
+        },
+        {
+          "feature": "Department",
+          "value": "Research & Development",
+          "shap_log_odds": -0.1584
+        }
+      ]
+    }
+  ],
+  "fairness_audit": {
+    "Gender": {
+      "groups": [
+        {
+          "group": "Female",
+          "n": 116,
+          "actual_leavers": 16,
+          "actual_rate": 0.1379,
+          "mean_pred_prob": 0.1673,
+          "calibration_gap": 0.0294,
+          "flag_rate": 0.1724,
+          "recall": 0.5625,
+          "fpr": 0.11,
+          "precision": 0.45,
+          "small_sample_warning": false
+        },
+        {
+          "group": "Male",
+          "n": 178,
+          "actual_leavers": 31,
+          "actual_rate": 0.1742,
+          "mean_pred_prob": 0.1337,
+          "calibration_gap": -0.0404,
+          "flag_rate": 0.1067,
+          "recall": 0.2903,
+          "fpr": 0.068,
+          "precision": 0.4737,
+          "small_sample_warning": false
+        }
+      ],
+      "summary": {
+        "demographic_parity_diff": 0.0657,
+        "disparate_impact_ratio": 0.6189,
+        "equal_opportunity_diff": 0.2722
+      }
+    },
+    "AgeGroup": {
+      "groups": [
+        {
+          "group": "18-29",
+          "n": 68,
+          "actual_leavers": 17,
+          "actual_rate": 0.25,
+          "mean_pred_prob": 0.2632,
+          "calibration_gap": 0.0132,
+          "flag_rate": 0.3382,
+          "recall": 0.5882,
+          "fpr": 0.2549,
+          "precision": 0.4348,
+          "small_sample_warning": false
+        },
+        {
+          "group": "30-39",
+          "n": 125,
+          "actual_leavers": 14,
+          "actual_rate": 0.112,
+          "mean_pred_prob": 0.1227,
+          "calibration_gap": 0.0107,
+          "flag_rate": 0.08,
+          "recall": 0.4286,
+          "fpr": 0.036,
+          "precision": 0.6,
+          "small_sample_warning": false
+        },
+        {
+          "group": "40-49",
+          "n": 67,
+          "actual_leavers": 8,
+          "actual_rate": 0.1194,
+          "mean_pred_prob": 0.0975,
+          "calibration_gap": -0.0219,
+          "flag_rate": 0.0597,
+          "recall": 0.125,
+          "fpr": 0.0508,
+          "precision": 0.25,
+          "small_sample_warning": true
+        },
+        {
+          "group": "50+",
+          "n": 34,
+          "actual_leavers": 8,
+          "actual_rate": 0.2353,
+          "mean_pred_prob": 0.1012,
+          "calibration_gap": -0.1341,
+          "flag_rate": 0.0588,
+          "recall": 0.125,
+          "fpr": 0.0385,
+          "precision": 0.5,
+          "small_sample_warning": true
+        }
+      ],
+      "summary": {
+        "demographic_parity_diff": 0.2794,
+        "disparate_impact_ratio": 0.1739,
+        "equal_opportunity_diff": 0.4632
+      }
+    }
+  },
+  "risk_tiers": [
+    {
+      "tier": "Low (< 18%)",
+      "employees": 218,
+      "workforce_share": 0.7415,
+      "actual_leavers": 17,
+      "actual_attrition_rate": 0.078,
+      "share_of_all_leavers": 0.3617
+    },
+    {
+      "tier": "Medium (18%-33%)",
+      "employees": 37,
+      "workforce_share": 0.1259,
+      "actual_leavers": 12,
+      "actual_attrition_rate": 0.3243,
+      "share_of_all_leavers": 0.2553
+    },
+    {
+      "tier": "High (>= 33%)",
+      "employees": 39,
+      "workforce_share": 0.1327,
+      "actual_leavers": 18,
+      "actual_attrition_rate": 0.4615,
+      "share_of_all_leavers": 0.383
+    }
+  ],
+  "business_impact_scenarios": [
+    {
+      "scenario": "Conservative",
+      "replacement_cost_usd": 12000.0,
+      "action_cost_usd": 2000.0,
+      "retention_success_rate": 0.2,
+      "test_tp": 18,
+      "test_flagged": 39,
+      "test_gross_avoided_usd": 43200.0,
+      "test_action_spend_usd": 78000.0,
+      "test_net_savings_usd": -34800.0,
+      "roi_pct": -44.6,
+      "illustrative_full_1470_net_usd": -174000.0
+    },
+    {
+      "scenario": "Base (Phase 3)",
+      "replacement_cost_usd": 15000.0,
+      "action_cost_usd": 1500.0,
+      "retention_success_rate": 0.3,
+      "test_tp": 18,
+      "test_flagged": 39,
+      "test_gross_avoided_usd": 81000.0,
+      "test_action_spend_usd": 58500.0,
+      "test_net_savings_usd": 22500.0,
+      "roi_pct": 38.5,
+      "illustrative_full_1470_net_usd": 112500.0
+    },
+    {
+      "scenario": "Optimistic",
+      "replacement_cost_usd": 20000.0,
+      "action_cost_usd": 1500.0,
+      "retention_success_rate": 0.4,
+      "test_tp": 18,
+      "test_flagged": 39,
+      "test_gross_avoided_usd": 144000.0,
+      "test_action_spend_usd": 58500.0,
+      "test_net_savings_usd": 85500.0,
+      "roi_pct": 146.2,
+      "illustrative_full_1470_net_usd": 427500.0
+    }
+  ],
+  "retention_playbook": [
+    {
+      "tier": "High Risk (>= 33%)",
+      "driver": "Overtime & Burnout (OverTime = Yes, high OverTimeDisengagement)",
+      "hr_action": "Run an immediate manager workload audit; cap overtime for 60 days, rebalance sprint/shift load, or approve temporary backfill.",
+      "kpi": "Overtime hours cut >= 30% in 30 days; 6-month retention rate of flagged staff."
+    },
+    {
+      "tier": "High Risk (>= 33%)",
+      "driver": "Below-Peer Pay (Low MonthlyIncome or IncomeVsRoleMedian < 0.90)",
+      "hr_action": "Conduct an off-cycle market comp review against internal role bands; pair salary adjustment with clear equity or bonus milestones.",
+      "kpi": "Pay ratio moved >= 0.95 of role median within 1 quarter; voluntary exit rate in under-band group."
+    },
+    {
+      "tier": "High Risk (>= 33%)",
+      "driver": "Early-Tenure Flight Risk (YearsAtCompany <= 2, high-turnover roles)",
+      "hr_action": "Schedule a structured 30-60-90 stay interview with HRBP, assign a peer mentor, and clarify 12-month skill progression.",
+      "kpi": "First-year and second-year retention rate; stay-interview action completion rate (>= 90%)."
+    },
+    {
+      "tier": "Medium Risk (18% - 33%)",
+      "driver": "Low Sentiment / Work-Life Strain (SatisfactionIndex <= 2.5)",
+      "hr_action": "Initiate a supportive manager 1:1 focused on role blockers, flexible scheduling/hybrid options, and team environment friction.",
+      "kpi": "Pulse satisfaction score lift >= +0.5 points over next 2 quarters; movement from Medium to Low tier."
+    },
+    {
+      "tier": "Medium Risk (18% - 33%)",
+      "driver": "Career Stagnation (High PromotionGapRatio or RoleTenureRatio)",
+      "hr_action": "Create a written 6-month growth plan covering internal mobility tracks, stretch assignments, or targeted upskilling.",
+      "kpi": "Internal transfer/promotion rate for tenured staff; training completion rate."
+    },
+    {
+      "tier": "Low Risk (< 18%)",
+      "driver": "Baseline / Stable Engagement",
+      "hr_action": "Maintain standard quarterly check-ins, annual pay benchmarking, and recognition cadence without unnecessary intervention spend.",
+      "kpi": "Annualized voluntary attrition held below 12% in Low-Risk cohort; zero over-intervention spend."
+    }
+  ],
+  "ethics_statement": "ExitRadar is built on synthetic IBM HR data and is designed strictly as a decision-support tool to guide proactive retention check-ins, workload relief, and compensation reviews. Risk scores must never be used to penalize, demote, withhold opportunities from, or dismiss any employee."
+}
